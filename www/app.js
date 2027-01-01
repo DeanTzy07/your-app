@@ -56,6 +56,24 @@ function createDemoState() {
   };
 }
 
+function createEmptyState(theme = 'emerald') {
+  return {
+    isDemo: false,
+    settings: {
+      startingBalance: 0,
+      cycleDays: 30,
+      monthlyIncome: 0,
+      hoursPerWeek: 40,
+      theme,
+    },
+    transactions: [],
+    cooldowns: [],
+    lockedBills: [],
+    savedFromCooldown: 0,
+    filter: 'all',
+  };
+}
+
 let state = loadState();
 
 function loadState() {
@@ -63,9 +81,16 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      // Jika sebelumnya masih memakai data contoh bawaan, mulai bersih tanpa data dummy
+      if (parsed.isDemo === true) {
+        return createEmptyState(parsed.settings?.theme || 'emerald');
+      }
       return {
-        ...createDemoState(),
+        ...createEmptyState(),
         ...parsed,
+        settings: { ...createEmptyState().settings, ...(parsed.settings || {}) },
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+        cooldowns: Array.isArray(parsed.cooldowns) ? parsed.cooldowns : [],
         lockedBills: Array.isArray(parsed.lockedBills) ? parsed.lockedBills : [],
         filter: 'all',
       };
@@ -73,7 +98,7 @@ function loadState() {
   } catch (e) {
     console.warn('Gagal membaca storage:', e);
   }
-  return createDemoState();
+  return createEmptyState();
 }
 
 function saveState() {
@@ -1380,3 +1405,13 @@ setInterval(() => {
 
 // Initial render
 renderAll();
+
+// Dismiss Splash / Loading Screen smoothly
+window.addEventListener('load', () => {
+  const splash = document.getElementById('splash-screen');
+  if (!splash) return;
+  setTimeout(() => {
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 500);
+  }, 1650);
+});
