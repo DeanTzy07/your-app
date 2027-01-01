@@ -1406,7 +1406,7 @@ setInterval(() => {
 // Initial render
 renderAll();
 
-// Dismiss Splash / Loading Screen with live progress & status
+// Dismiss Splash / Loading Screen with silky 60fps requestAnimationFrame easing
 window.addEventListener('load', () => {
   const splash = document.getElementById('splash-screen');
   const bar = document.getElementById('splash-bar-fill');
@@ -1414,23 +1414,43 @@ window.addEventListener('load', () => {
   const statusEl = document.getElementById('splash-status');
   if (!splash) return;
 
-  let pct = 0;
-  const tick = setInterval(() => {
-    pct = Math.min(100, pct + Math.floor(Math.random() * 6 + 3));
-    if (bar) bar.style.width = `${pct}%`;
+  const duration = 2200;
+  const start = performance.now();
+  let lastStatus = '';
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function frame(now) {
+    const rawT = Math.min(1, (now - start) / duration);
+    const eased = easeOutCubic(rawT);
+    const pct = Math.round(eased * 100);
+
+    if (bar) bar.style.transform = `scaleX(${eased.toFixed(4)})`;
     if (pctEl) pctEl.textContent = `${pct}%`;
-    if (statusEl) {
-      if (pct < 40) statusEl.textContent = 'Preparing your vault...';
-      else if (pct < 80) statusEl.textContent = 'Calibrating daily rhythm...';
-      else if (pct < 100) statusEl.textContent = 'Almost ready...';
-      else statusEl.textContent = 'Ready.';
+
+    const nextStatus = pct < 38
+      ? 'Preparing your vault...'
+      : pct < 78
+        ? 'Calibrating daily rhythm...'
+        : pct < 100
+          ? 'Almost ready...'
+          : 'Ready.';
+    if (statusEl && nextStatus !== lastStatus) {
+      statusEl.textContent = nextStatus;
+      lastStatus = nextStatus;
     }
-    if (pct >= 100) {
-      clearInterval(tick);
+
+    if (rawT < 1) {
+      requestAnimationFrame(frame);
+    } else {
       setTimeout(() => {
         splash.classList.add('hide');
-        setTimeout(() => splash.remove(), 650);
-      }, 380);
+        setTimeout(() => splash.remove(), 600);
+      }, 280);
     }
-  }, 55);
+  }
+
+  requestAnimationFrame(frame);
 });

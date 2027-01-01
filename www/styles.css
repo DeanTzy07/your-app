@@ -149,12 +149,12 @@ html, body {
   justify-content: center;
   overflow: hidden;
   background: #05090c;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease, visibility 0.6s ease;
+  will-change: opacity, transform;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
 }
 .splash-screen.hide {
   opacity: 0;
-  transform: scale(1.06);
-  filter: blur(10px);
+  transform: scale(1.03);
   visibility: hidden;
   pointer-events: none;
 }
@@ -162,24 +162,23 @@ html, body {
 .splash-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(75px);
-  opacity: 0.48;
   pointer-events: none;
+  will-change: transform;
 }
 .splash-orb.orb-1 {
-  width: 300px;
-  height: 300px;
-  top: 10%;
-  left: -60px;
-  background: radial-gradient(circle, #10b981, transparent 70%);
+  width: 440px;
+  height: 440px;
+  top: -80px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(16, 185, 129, 0.08) 38%, transparent 70%);
   animation: orbFloat1 6s ease-in-out infinite alternate;
 }
 .splash-orb.orb-2 {
-  width: 280px;
-  height: 280px;
-  bottom: 8%;
-  right: -60px;
-  background: radial-gradient(circle, #22d3ee, transparent 70%);
+  width: 420px;
+  height: 420px;
+  bottom: -90px;
+  right: -110px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.24) 0%, rgba(34, 211, 238, 0.07) 40%, transparent 70%);
   animation: orbFloat2 7s ease-in-out infinite alternate;
 }
 @keyframes orbFloat1 {
@@ -353,11 +352,12 @@ html, body {
 }
 .splash-bar-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #10b981, #34d399, #22d3ee);
-  box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 .splash-meta {
   display: flex;
