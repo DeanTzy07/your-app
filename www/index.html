@@ -16,17 +16,41 @@
 <body data-mood="aman">
   <!-- Splash / Loading Screen -->
   <div class="splash-screen" id="splash-screen" aria-hidden="true">
+    <div class="splash-orb orb-1"></div>
+    <div class="splash-orb orb-2"></div>
+    <div class="splash-grid"></div>
+    <div class="splash-particles">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
     <div class="splash-content">
       <div class="splash-logo">
-        <svg viewBox="0 0 120 120" width="96" height="96">
-          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" />
-          <circle class="splash-ring-arc" cx="60" cy="60" r="46" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" />
+        <div class="splash-orbit-outer"></div>
+        <div class="splash-halo"></div>
+        <svg viewBox="0 0 140 140" width="120" height="120">
+          <defs>
+            <linearGradient id="splashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399" />
+              <stop offset="55%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="6" />
+          <circle class="splash-ring-arc" cx="70" cy="70" r="54" fill="none" stroke="url(#splashGrad)" stroke-width="6.5" stroke-linecap="round" />
         </svg>
         <span class="splash-y">Y</span>
       </div>
+
       <div class="splash-title">Yours</div>
       <p class="splash-tagline">Make your finances neat.</p>
-      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+
+      <div class="splash-progress-wrap">
+        <div class="splash-bar"><div class="splash-bar-fill" id="splash-bar-fill"></div></div>
+        <div class="splash-meta">
+          <span id="splash-status">Preparing your vault...</span>
+          <span id="splash-pct">0%</span>
+        </div>
+      </div>
     </div>
   </div>
 

@@ -1406,12 +1406,31 @@ setInterval(() => {
 // Initial render
 renderAll();
 
-// Dismiss Splash / Loading Screen smoothly
+// Dismiss Splash / Loading Screen with live progress & status
 window.addEventListener('load', () => {
   const splash = document.getElementById('splash-screen');
+  const bar = document.getElementById('splash-bar-fill');
+  const pctEl = document.getElementById('splash-pct');
+  const statusEl = document.getElementById('splash-status');
   if (!splash) return;
-  setTimeout(() => {
-    splash.classList.add('hide');
-    setTimeout(() => splash.remove(), 500);
-  }, 1650);
+
+  let pct = 0;
+  const tick = setInterval(() => {
+    pct = Math.min(100, pct + Math.floor(Math.random() * 6 + 3));
+    if (bar) bar.style.width = `${pct}%`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (statusEl) {
+      if (pct < 40) statusEl.textContent = 'Preparing your vault...';
+      else if (pct < 80) statusEl.textContent = 'Calibrating daily rhythm...';
+      else if (pct < 100) statusEl.textContent = 'Almost ready...';
+      else statusEl.textContent = 'Ready.';
+    }
+    if (pct >= 100) {
+      clearInterval(tick);
+      setTimeout(() => {
+        splash.classList.add('hide');
+        setTimeout(() => splash.remove(), 650);
+      }, 380);
+    }
+  }, 55);
 });
