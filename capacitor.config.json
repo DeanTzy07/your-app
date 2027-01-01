@@ -1,0 +1,11 @@
+{
+  "appId": "com.yours.finance",
+  "appName": "Yours",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080d10"
+  }
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1114" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Yours — Meteran Nafas Keuangan</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="aman">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="phone-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Yours</span>
+      </div>
+      <div class="topbar-right">
+        <span class="streak-pill" id="streak-pill" title="Streak hemat berturut-turut">🔥 0 hr</span>
+        <span class="status-pill" id="mood-pill">Aman</span>
+        <button class="icon-btn" id="btn-quick-settings" aria-label="Pengaturan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="viewport" id="viewport">
+
+      <!-- VIEW 1: HARI INI (Battery & Quick Chat) -->
+      <section class="view active" id="view-home" aria-label="Hari Ini">
+        <div class="hero-card">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 220 220">
+              <circle class="ring-track" cx="110" cy="110" r="92" />
+              <circle class="ring-progress" id="ring-progress" cx="110" cy="110" r="92" />
+            </svg>
+            <div class="ring-center">
+              <span class="hero-label">Jatah Aman Hari Ini</span>
+              <div class="hero-amount" id="daily-safe-amount">Rp0</div>
+              <div class="hero-sub" id="daily-spent-info">Terpakai Rp0 hari ini</div>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <span class="metric-label">Nafas Uang</span>
+              <span class="metric-value" id="runway-days">0 hari</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-chip">
+              <span class="metric-label">Total Saldo</span>
+              <span class="metric-value" id="total-balance">Rp0</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-chip">
+              <span class="metric-label">Gajian</span>
+              <span class="metric-value" id="days-to-payday">0 hari</span>
+            </div>
+          </div>
+
+          <button class="locked-pill hidden" id="locked-pill" type="button">
+            <span id="locked-pill-text">🔒 Terkunci Rp0 untuk tagihan rutin</span>
+            <span class="locked-pill-link">Kelola →</span>
+          </button>
+        </div>
+
+        <!-- 2-Second Smart Chat Input -->
+        <div class="chat-composer-card">
+          <div class="chat-input-row">
+            <input
+              type="text"
+              id="smart-input"
+              placeholder='Ketik atau bicara: "soto 22rb qris"'
+              autocomplete="off"
+              enterkeyhint="send"
+            />
+            <button class="mic-btn" id="btn-voice" type="button" aria-label="Input suara" title="Input suara (Bahasa Indonesia)">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <button class="send-btn" id="btn-send-tx" type="button" aria-label="Catat transaksi">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <div class="parse-preview" id="parse-preview">
+            <span class="preview-hint">Cukup tulis nama + nominal. Bisa pakai <strong>rb</strong>, <strong>k</strong>, atau <strong>jt</strong>.</span>
+          </div>
+          <div class="quick-chips">
+            <button class="chip" data-fill="kopi 18rb qris">+ Kopi 18rb</button>
+            <button class="chip" data-fill="makan siang 25rb">+ Makan 25rb</button>
+            <button class="chip" data-fill="ojol 14rb">+ Ojol 14rb</button>
+            <button class="chip chip-income" data-fill="dapat pemasukan 200rb">+ Masuk 200rb</button>
+          </div>
+        </div>
+
+        <!-- Active Cooldown Reminder Banner (shown if any) -->
+        <button class="cooldown-banner hidden" id="cooldown-banner">
+          <span class="cb-left">
+            <span class="cb-pulse"></span>
+            <span id="cooldown-banner-text">1 barang lagi ditahan 24 jam</span>
+          </span>
+          <span class="cb-arrow">Lihat →</span>
+        </button>
+
+        <!-- Transaction Feed -->
+        <div class="section-header">
+          <h2>Jejak Transaksi</h2>
+          <div class="filter-pills">
+            <button class="filter-pill active" data-filter="all">Semua</button>
+            <button class="filter-pill" data-filter="expense">Keluar</button>
+            <button class="filter-pill" data-filter="income">Masuk</button>
+          </div>
+        </div>
+        <div class="tx-list" id="tx-list"></div>
+      </section>
+
+      <!-- VIEW 2: MAU BELI? (Anti-Impulse Simulator) -->
+      <section class="view" id="view-impulse" aria-label="Mau Beli">
+        <div class="view-intro">
+          <h1>Mau Beli Sesuatu?</h1>
+          <p>Cek dulu dampaknya ke nafas uangmu sebelum checkout.</p>
+        </div>
+
+        <div class="card impulse-form">
+          <label class="field">
+            <span>Barang atau keinginan</span>
+            <input type="text" id="imp-name" placeholder="Contoh: Headphone wireless" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>Harga (Rupiah)</span>
+            <input type="text" id="imp-price" inputmode="numeric" placeholder="Contoh: 450000" />
+          </label>
+
+          <div class="impact-box" id="impact-box">
+            <div class="impact-empty">Masukkan harga di atas untuk lihat simulasi dampaknya.</div>
+          </div>
+
+          <div class="impulse-actions">
+            <button class="btn-primary" id="btn-hold-24h" disabled>Tahan 24 Jam</button>
+            <button class="btn-ghost" id="btn-buy-now" disabled>Tetap Beli</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Daftar Tunggu 24 Jam</h2>
+          <span class="saved-badge" id="saved-total-badge">Hemat Rp0</span>
+        </div>
+        <div class="cooldown-list" id="cooldown-list"></div>
+      </section>
+
+      <!-- VIEW 3: CERITA (Human Weekly Summary) -->
+      <section class="view" id="view-story" aria-label="Cerita">
+        <div class="view-intro">
+          <h1>Cerita Keuanganmu</h1>
+          <p>Ringkasan singkat yang enak dibaca, tanpa tabel kaku.</p>
+        </div>
+
+        <div class="card story-card" id="story-narrative">
+          <!-- Dynamically generated -->
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Pemasukan</span>
+            <span class="stat-value income" id="story-income">Rp0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Pengeluaran</span>
+            <span class="stat-value expense" id="story-expense">Rp0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Waktu Kerja Terpakai</span>
+            <span class="stat-value" id="story-hours">0 jam</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Berhasil Ditahan</span>
+            <span class="stat-value accent" id="story-saved">Rp0</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Paling Banyak Keluar di Mana?</h3>
+          <div class="cat-bars" id="cat-bars"></div>
+        </div>
+
+        <button class="btn-primary full pdf-cta-btn" id="btn-export-pdf-story" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span>Export Laporan PDF</span>
+        </button>
+      </section>
+
+      <!-- VIEW 4: ATUR (Settings) -->
+      <section class="view" id="view-settings" aria-label="Atur">
+        <div class="view-intro">
+          <h1>Atur Nafas</h1>
+          <p>Sesuaikan saldo awal, siklus gajian, dan warna tema Yours.</p>
+        </div>
+
+        <div class="card theme-card">
+          <div class="theme-header">
+            <h3 class="card-title" style="margin:0;">Tema Visual</h3>
+            <span class="theme-active-label" id="theme-active-label">Emerald</span>
+          </div>
+          <div class="theme-swatches" role="radiogroup" aria-label="Pilih tema visual">
+            <button type="button" class="theme-swatch active" data-theme-pick="emerald" style="--sw:#10b981; --img:url('themes/emerald.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Emerald</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-pick="ocean" style="--sw:#38bdf8; --img:url('themes/ocean.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Ocean</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-pick="violet" style="--sw:#a78bfa; --img:url('themes/violet.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Violet</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-pick="sunset" style="--sw:#fb923c; --img:url('themes/sunset.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Sunset</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-pick="sakura" style="--sw:#f472b6; --img:url('themes/sakura.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Sakura ✨</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-pick="tokyo" style="--sw:#22d3ee; --img:url('themes/tokyo.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Tokyo ✨</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-pick="kitsune" style="--sw:#fbbf24; --img:url('themes/kitsune.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Kitsune</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-pick="ronin" style="--sw:#2dd4bf; --img:url('themes/ronin.jpg');">
+              <span class="sw-thumb"></span>
+              <span class="sw-name">Ronin</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card settings-form">
+          <label class="field">
+            <span>Saldo Awal (Rp)</span>
+            <input type="number" id="set-balance" min="0" step="1000" />
+            <small id="current-balance-hint">Saldo saat ini: Rp0</small>
+          </label>
+          <label class="field">
+            <span>Sisa Hari Menuju Gajian / Siklus</span>
+            <input type="number" id="set-cycle-days" min="1" max="60" />
+            <small>Default 15–30 hari. Jatah harian = Saldo ÷ Sisa hari.</small>
+          </label>
+          <label class="field">
+            <span>Penghasilan per Bulan (Rp)</span>
+            <input type="number" id="set-monthly-income" min="0" step="50000" />
+            <small>Digunakan untuk menerjemahkan pengeluaran ke <strong>jam kerja</strong>.</small>
+          </label>
+          <label class="field">
+            <span>Jam Kerja per Minggu</span>
+            <input type="number" id="set-hours-week" min="1" max="100" />
+            <small id="hourly-rate-hint">Nilai waktumu: Rp0 / jam</small>
+          </label>
+          <button class="btn-primary full" id="btn-save-settings">Simpan Pengaturan</button>
+        </div>
+
+        <div class="card locked-bills-card" id="locked-bills-card">
+          <div class="bills-header">
+            <div>
+              <h3 class="card-title" style="margin-bottom:2px;">🔒 Kunci Tagihan Rutin</h3>
+              <small class="bills-sub">Uang wajib dikunci agar tidak ikut terhitung di jatah harian.</small>
+            </div>
+            <span class="locked-total-badge" id="locked-total-badge">Rp0</span>
+          </div>
+
+          <div class="bill-add-row">
+            <input type="text" id="bill-name" placeholder="Nama (mis. Kos, WiFi)" maxlength="40" />
+            <input type="text" id="bill-amount" inputmode="numeric" placeholder="Nominal" />
+            <button class="btn-primary bill-add-btn" id="btn-add-bill" type="button">+</button>
+          </div>
+
+          <div class="bills-list" id="bills-list"></div>
+
+          <button class="btn-ghost full hidden" id="btn-reset-bills" type="button" style="margin-top:8px;">Reset ke Belum Dibayar (Bulan Baru)</button>
+        </div>
+
+        <div class="card danger-zone">
+          <h3 class="card-title">Data & Laporan</h3>
+          <div class="setting-row-actions">
+            <button class="btn-ghost" id="btn-load-demo">Muat Data Contoh</button>
+            <button class="btn-primary" id="btn-export-pdf">Export PDF</button>
+            <button class="btn-danger" id="btn-reset-all">Reset Semua</button>
+          </div>
+          <p class="tiny-note">Semua data tersimpan lokal di perangkatmu (offline-first, tanpa akun).</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="tabbar" aria-label="Navigasi utama">
+      <button class="tab active" data-tab="view-home">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Hari Ini</span>
+      </button>
+      <button class="tab" data-tab="view-impulse">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Mau Beli?</span>
+      </button>
+      <button class="tab" data-tab="view-story">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Cerita</span>
+      </button>
+      <button class="tab" data-tab="view-settings">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Atur</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
